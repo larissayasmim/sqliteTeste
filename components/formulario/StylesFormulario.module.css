@@ -1,0 +1,35 @@
+
+.titleForm{
+  font-size: 5rem;
+  color: green;
+  display: flex;
+  flex-direction: column;
+  max-width: fit-content;
+  gap: 0.5rem;
+  justify-self: center;
+  padding: 1rem;
+}
+
+.divForm{
+  display: flex;
+  flex-direction: column;
+  max-width: fit-content;
+  font-size: 1.5rem;
+  font-weight: 600;
+  gap: 0.5rem;
+  justify-self: center;
+  padding: 2rem;
+}
+.inputForm{
+  padding: 0.5rem;
+}
+.btnForm{
+  padding: 0.2rem;
+  color: white;
+  background-color: blue;
+  border: none;
+  border-radius: 0.2rem;
+  text-transform: uppercase;
+  font-weight: 600;
+  margin-top: 0.5rem;
+}
