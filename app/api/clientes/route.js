@@ -1,16 +1,16 @@
 export const runtime = 'nodejs';
 
-import db from '@/lib/db';
+import { supabase } from '@/lib/supabase';
 
 export async function POST(req) {
-
   const { nome, telefone } = await req.json();
-  console.log("Recebido:", nome, telefone);
 
   try {
-    db.prepare(
-      `INSERT INTO clientes (nome, telefone) VALUES (?, ?)`
-    ).run(nome, telefone);
+    const { error } = await supabase
+      .from('clientes')
+      .insert([{ nome, telefone }]);
+
+    if (error) throw error;
 
     return new Response(JSON.stringify({ sucesso: true }), {
       status: 200,
@@ -20,7 +20,6 @@ export async function POST(req) {
     console.error(err);
     return new Response(JSON.stringify({ erro: err.message }), {
       status: 500,
-      
     });
   }
 }
